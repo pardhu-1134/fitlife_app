@@ -1,0 +1,20 @@
+{
+  "name": "FitLife Smart Gym Tracker",
+  "short_name": "FitLife",
+  "description": "Track workouts, schedules, progress, and nutrition in one fitness app.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["fitness", "health", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

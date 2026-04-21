@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a"/>
+  <circle cx="256" cy="256" r="184" fill="#14b8a6" opacity="0.14"/>
+  <path fill="#f8fafc" d="M144 230h36v52h-36v-52Zm188 0h36v52h-36v-52ZM92 242h36v28H92v-28Zm292 0h36v28h-36v-28ZM196 246h120v20H196v-20Z"/>
+  <path fill="#22c55e" d="M164 316c44 60 140 60 184 0h-46c-29 24-63 24-92 0h-46Z"/>
+  <path fill="#f59e0b" d="M256 112c53 0 101 29 126 75h-52c-19-20-45-31-74-31s-55 11-74 31h-52c25-46 73-75 126-75Z"/>
+  <text x="256" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="800" fill="#f8fafc">FL</text>
+</svg>

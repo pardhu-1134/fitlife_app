@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#0f172a"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="FitLife"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="description" content="FitLife Smart Gym Tracker helps users track workouts, schedules, progress, and nutrition."/>
+<title>FitLife Smart Gym Tracker</title>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="icon" href="icon.svg" type="image/svg+xml"/>
+<link rel="apple-touch-icon" href="icon.svg"/>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loading">
+  <div class="ld-inner">
+    <div class="ld-logo">
+      <span class="logo-icon">🏋️</span>
+      <span>FitLife</span>
+    </div>
+    <p class="ld-quote" id="ldq"></p>
+    <div class="ld-bar"><div class="ld-fill" id="ldfill"></div></div>
+  </div>
+</div>
+
+<!-- ONBOARDING -->
+<div id="onboarding" class="hidden">
+  <div class="ob-card">
+    <div class="ob-prog">
+      <div class="ob-dot active" id="od1"></div>
+      <div class="ob-dot" id="od2"></div>
+      <div class="ob-dot" id="od3"></div>
+    </div>
+
+    <div class="ob-step active" id="obs1">
+      <div class="ob-icon">👤</div>
+      <h2>Welcome to FitLife</h2>
+      <p class="ob-sub">Let's personalize your experience</p>
+      <div class="fg"><label>Your Name</label><input id="ob-name" type="text" placeholder="e.g. Alex Johnson"/></div>
+      <div class="frow">
+        <div class="fg"><label>Age</label><input id="ob-age" type="number" placeholder="25" min="10" max="100"/></div>
+        <div class="fg"><label>Gender</label>
+          <select id="ob-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+        </div>
+      </div>
+      <button class="btn-p" onclick="nextStep(2)">Continue →</button>
+    </div>
+
+    <div class="ob-step" id="obs2">
+      <div class="ob-icon">📈</div>
+      <h2>Your Fitness Level</h2>
+      <p class="ob-sub">We'll tailor the experience for you</p>
+      <div class="fit-opts">
+        <div class="fit-opt" onclick="selFit(this,'Beginner')"><div>🌱</div><span>Beginner</span><small>0–6 months</small></div>
+        <div class="fit-opt" onclick="selFit(this,'Intermediate')"><div>🔥</div><span>Intermediate</span><small>6m–2 years</small></div>
+        <div class="fit-opt" onclick="selFit(this,'Advanced')"><div>⚡</div><span>Advanced</span><small>2+ years</small></div>
+      </div>
+      <div class="fg" style="margin-top:8px"><label>Primary Goal</label>
+        <select id="ob-goal"><option>Muscle Gain</option><option>Fat Loss</option><option>Strength</option><option>Endurance</option><option>General Fitness</option></select>
+      </div>
+      <div class="btnrow">
+        <button class="btn-s" onclick="nextStep(1)">← Back</button>
+        <button class="btn-p" onclick="nextStep(3)">Continue →</button>
+      </div>
+    </div>
+
+    <div class="ob-step" id="obs3">
+      <div class="ob-icon">💊</div>
+      <h2>Nutrition Setup</h2>
+      <p class="ob-sub">Optional protein tracking</p>
+      <div class="tog-row">
+        <span>Track Protein Intake</span>
+        <label class="tog"><input type="checkbox" id="ob-pt" onchange="togglePSup()"/><span class="tog-sl"></span></label>
+      </div>
+      <div id="pt-setup" class="hidden" style="display:none">
+        <div class="fg"><label>Supplement Name</label><input id="ob-pname" placeholder="e.g. Whey Protein"/></div>
+        <div class="fg"><label>Days Used / Week</label><input id="ob-pdays" type="number" min="1" max="7" placeholder="5"/></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn-s" onclick="nextStep(2)">← Back</button>
+        <button class="btn-p" onclick="finishOB()">Start Training 💪</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="hidden">
+  <div class="ob-card">
+    <div class="ob-icon">🔐</div>
+    <h2>Welcome Back</h2>
+    <p class="ob-sub">Sign in to sync your FitLife account across devices</p>
+    <div class="auth-msg hidden" id="login-msg"></div>
+    <div class="fg"><label>Email</label><input id="login-email" type="email" placeholder="you@example.com"/></div>
+    <div class="fg"><label>Password</label><input id="login-password" type="password" placeholder="Your password"/></div>
+    <button class="btn-p" onclick="loginUser()">Login</button>
+    <button class="btn-s" onclick="showSignup()">Create New Account</button>
+  </div>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="hidden">
+  <div class="ob-card">
+    <div class="ob-icon">👤</div>
+    <h2>Create Account</h2>
+    <p class="ob-sub">Your workouts will stay connected to this account</p>
+    <div class="auth-msg hidden" id="signup-msg"></div>
+    <div class="fg"><label>Your Name</label><input id="signup-name" type="text" placeholder="e.g. Alex Johnson"/></div>
+    <div class="fg"><label>Email</label><input id="signup-email" type="email" placeholder="you@example.com"/></div>
+    <div class="fg"><label>Password</label><input id="signup-password" type="password" placeholder="Minimum 6 characters"/></div>
+    <button class="btn-p" onclick="signupUser()">Create Account</button>
+    <button class="btn-s" onclick="showLogin()">Already have an account?</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="hidden">
+
+  <nav class="sidebar">
+    <div class="sb-logo"><span class="logo-icon">🏋️</span><span>FitLife</span></div>
+    <ul>
+      <li class="nav-item active" id="sn-dashboard" onclick="showSec('dashboard')">
+        <span class="nav-icon">⊞</span><span>Dashboard</span>
+      </li>
+      <li class="nav-item" id="sn-schedule" onclick="showSec('schedule')">
+        <span class="nav-icon">📅</span><span>Schedule</span>
+      </li>
+      <li class="nav-item" id="sn-training" onclick="showSec('training')">
+        <span class="nav-icon">🏋️</span><span>Training</span>
+      </li>
+      <li class="nav-item" id="sn-profile" onclick="showSec('profile')">
+        <span class="nav-icon">👤</span><span>Profile</span>
+      </li>
+    </ul>
+    <div class="sb-streak" id="sbStreak"></div>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="sec active">
+      <div class="sec-hdr">
+        <div>
+          <h1 id="greeting">Good Morning! 👋</h1>
+          <p id="dashdate" class="muted"></p>
+        </div>
+        <div class="streak-badge" id="stkBadge">🔥 <span id="stkCount">0</span> Day Streak</div>
+      </div>
+      <div class="card" id="todayCard"></div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="cal-nav-row">
+            <button class="cal-btn" onclick="changeMonth(-1)">‹</button>
+            <span class="cal-title" id="calTitle"></span>
+            <button class="cal-btn" onclick="changeMonth(1)">›</button>
+          </div>
+          <div id="calGrid"></div>
+          <div class="cal-legend">
+            <span class="leg done">✓ Done</span>
+            <span class="leg rest">● Rest</span>
+            <span class="leg skip">✗ Skip</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hdr">📊 Muscle Analytics</div>
+          <div id="muscleChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="sec-schedule" class="sec">
+      <div class="sec-hdr">
+        <div><h1>Workout Schedule</h1><p class="muted">Choose and customize your training plan</p></div>
+      </div>
+      <div class="plan-tabs" id="planTabs">
+        <button class="plan-tab active" onclick="selPlan('ppl',this)">Push/Pull/Legs</button>
+        <button class="plan-tab" onclick="selPlan('bro',this)">Bro Split</button>
+        <button class="plan-tab" onclick="selPlan('fullbody',this)">Full Body</button>
+        <button class="plan-tab" onclick="selPlan('custom',this)">✏️ Custom</button>
+      </div>
+      <div id="planPreview"></div>
+      <button class="save-btn" onclick="savePlan()">💾 Save Plan</button>
+    </section>
+
+    <!-- TRAINING -->
+    <section id="sec-training" class="sec">
+      <div class="sec-hdr">
+        <div><h1>Training Hub</h1><p class="muted">Tap any equipment card to explore exercises</p></div>
+      </div>
+      <div class="equip-grid" id="equipGrid"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="sec-profile" class="sec">
+      <div class="sec-hdr"><h1>My Profile</h1></div>
+      <div id="profileContent"></div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE NAV -->
+  <nav class="mob-nav">
+    <div class="mob-item active" id="mn-dashboard" onclick="showSec('dashboard')">📊<span>Home</span></div>
+    <div class="mob-item" id="mn-schedule" onclick="showSec('schedule')">📅<span>Plan</span></div>
+    <div class="mob-item" id="mn-training" onclick="showSec('training')">🏋️<span>Train</span></div>
+    <div class="mob-item" id="mn-profile" onclick="showSec('profile')">👤<span>Profile</span></div>
+  </nav>
+</div>
+
+<!-- LOG MODAL -->
+<div class="overlay hidden" id="logOverlay" onclick="overlayClick(event,'logOverlay')">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h3>📝 Log Workout</h3>
+      <button class="modal-close" onclick="closeLog()">✕</button>
+    </div>
+    <p class="log-date-txt" id="logDateTxt"></p>
+
+    <div class="form-sec-lbl">Status</div>
+    <div class="status-btns">
+      <button class="st-btn" id="sb-done" onclick="setSt('done')">✓ Completed</button>
+      <button class="st-btn" id="sb-rest" onclick="setSt('rest')">💤 Rest Day</button>
+      <button class="st-btn" id="sb-skip" onclick="setSt('skip')">✗ Skipped</button>
+    </div>
+
+    <div id="logDetails">
+      <div class="form-sec-lbl">Muscles Trained</div>
+      <div class="muscle-checks" id="musChecks">
+        <div class="mc-item" onclick="togMus(this)">Chest</div>
+        <div class="mc-item" onclick="togMus(this)">Back</div>
+        <div class="mc-item" onclick="togMus(this)">Legs</div>
+        <div class="mc-item" onclick="togMus(this)">Shoulders</div>
+        <div class="mc-item" onclick="togMus(this)">Arms</div>
+        <div class="mc-item" onclick="togMus(this)">Abs</div>
+      </div>
+      <div class="form-sec-lbl" style="margin-top:14px">Nutrition</div>
+      <div class="frow">
+        <div class="fg"><label>Food Consumed</label><input id="logFood" placeholder="Rice, Chicken..."/></div>
+        <div class="fg"><label>Protein (g)</label><input id="logProt" type="number" placeholder="0" min="0"/></div>
+      </div>
+      <div class="fg" style="margin-top:10px"><label>Notes (optional)</label><textarea id="logNotes" rows="2" placeholder="Any PRs? How'd you feel?"></textarea></div>
+    </div>
+
+    <div class="modal-ftr">
+      <button class="btn-s" onclick="closeLog()">Cancel</button>
+      <button class="btn-p" onclick="saveLog()">Save Log</button>
+    </div>
+  </div>
+</div>
+
+<!-- EXERCISE MODAL -->
+<div class="overlay hidden" id="exOverlay" onclick="overlayClick(event,'exOverlay')">
+  <div class="modal modal-wide">
+    <div class="modal-hdr">
+      <h3 id="exTitle"></h3>
+      <button class="modal-close" onclick="closeEx()">✕</button>
+    </div>
+    <div id="exBody"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
